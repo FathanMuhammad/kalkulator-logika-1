@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Logika Boolean</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a192f, #243b55);
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            width: 360px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        h2 {
+            color: #40c9ff;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 12px;
+            font-size: 14px;
+            color: #a7b8d1;
+        }
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #e2e8f0;
+            font-size: 15px;
+        }
+        button {
+            background: #2563eb;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+        button:hover {
+            background: #1e3a8a;
+        }
+        .output {
+            margin-top: 20px;
+            padding: 12px;
+            background: #1e3a8a;
+            color: #e0f2fe;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        footer {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Kalkulator Logika Boolean</h2>
+        <form method="POST">
+            <label>Nilai A:</label>
+            <select name="a">
+                <option value="1">True (1)</option>
+                <option value="0">False (0)</option>
+            </select>
+
+            <label>Operator Logika:</label>
+            <select name="operator">
+                <option>AND</option>
+                <option>OR</option>
+                <option>XOR</option>
+                <option>NAND</option>
+                <option>NOR</option>
+                <option>XNOR</option>
+            </select>
+
+            <label>Nilai B:</label>
+            <select name="b">
+                <option value="1">True (1)</option>
+                <option value="0">False (0)</option>
+            </select>
+
+            <button type="submit">Hitung</button>
+        </form>
+
+        {% if result is not none %}
+        <div class="output">
+            Hasil: {{ result }}
+        </div>
+        {% endif %}
+
+        <footer>© 2025 | Dibuat dengan Flask 🐍</footer>
+    </div>
+</body>
+</html>
